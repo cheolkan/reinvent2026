@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS re:Invent 2026 launches, explained</title>
+  <meta name="description" content="Interactive, animated walkthroughs of the major AWS re:Invent 2026 launches, in English and Korean." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="dark" data-lang="en" data-view="home">
+  <script>
+    /* Apply the saved or requested theme before first paint, so there is no dark-to-light flash. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        var t = (q === "light" || q === "dark") ? q : localStorage.getItem("ri26-theme");
+        if (t) document.body.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <header class="topbar">
+    <a class="brand" data-nav="home" href="#/en">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v10M7 9.5l10 5M17 9.5l-10 5" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
+      </span>
+      <span class="brand-text">re:Invent 2026<em> · <span data-i18n="brand.sub">explained</span></em></span>
+    </a>
+    <nav class="topnav" aria-label="primary">
+      <a data-nav="home" href="#/en" data-i18n="nav.home">Overview</a>
+      <a data-nav="lesson" href="#/en" data-i18n="nav.lessons">Walkthroughs</a>
+      <a data-nav="all" href="#/en/all" data-i18n="nav.all">All launches</a>
+    </nav>
+    <div class="topctl">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang-set="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" data-lang-set="ko" aria-pressed="false">한국어</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Light / dark">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ================= HOME ================= -->
+    <section id="home" hidden>
+      <div class="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="hero-sub" data-i18n="hero.sub"></p>
+        <div class="pillars" data-i18n="hero.pillars"></div>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" id="startBtn" data-i18n="hero.start"></button>
+          <button class="btn btn-lg" id="allBtn" data-i18n="hero.all"></button>
+        </div>
+        <p class="hero-foot" data-i18n="hero.foot"></p>
+      </div>
+
+      <div class="themes" id="themes"></div>
+
+      <div class="home-grid">
+        <section class="panel">
+          <h3 class="panel-title" data-i18n="home.status"></h3>
+          <div id="statusGuide" class="status-guide"></div>
+          <p class="panel-note" data-i18n="home.statusNote"></p>
+        </section>
+        <section class="panel">
+          <h3 class="panel-title" data-i18n="home.cases"></h3>
+          <div id="cases" class="cases"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h3 class="panel-title" data-i18n="home.sources"></h3>
+        <ul id="sources" class="sources"></ul>
+      </section>
+    </section>
+
+    <!-- ================= ALL LAUNCHES ================= -->
+    <section id="all" hidden>
+      <div class="all-head">
+        <h2 data-i18n="all.title"></h2>
+        <p data-i18n="all.sub"></p>
+      </div>
+      <div class="filters">
+        <div class="fchips" id="catChips"></div>
+        <div class="frow">
+          <input id="searchBox" type="search" data-i18n-ph="all.search" aria-label="Search" />
+          <select id="statusSel" aria-label="Status"></select>
+          <span id="allCount" class="all-count"></span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="launches">
+          <thead><tr>
+            <th data-i18n="all.col.name"></th><th data-i18n="all.col.desc"></th><th data-i18n="all.col.status"></th>
+            <th data-i18n="all.col.cat"></th><th data-i18n="all.col.date"></th>
+          </tr></thead>
+          <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= LESSON ================= -->
+    <section id="lesson" class="lesson" hidden>
+      <aside class="side" aria-label="Walkthroughs">
+        <div id="sideList"></div>
+      </aside>
+
+      <div class="sheet">
+        <div class="lesson-head">
+          <div class="crumb" id="crumb"></div>
+          <h2 class="lesson-title" id="lessonTitle"></h2>
+          <p class="lesson-sub" id="lessonSub"></p>
+          <div class="meta-chips" id="metaChips"></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-top">
+            <div class="kpis" id="kpis"></div>
+            <button class="chip-btn" id="replayBtn" title="Replay (R)">↻ <span data-i18n="ctl.replay"></span></button>
+          </div>
+          <svg class="stage-svg" id="stageSvg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram"></svg>
+          <div class="stage-card" id="stageCard" hidden></div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-head">
+            <span class="tl-label" data-i18n="tl.label"></span>
+            <span class="tl-count" id="tlCount"></span>
+          </div>
+          <div class="tl-track" id="tlTrack"></div>
+        </div>
+      </div>
+
+      <aside class="rail">
+        <div class="guide">
+          <div class="guide-head">
+            <span class="step-badge" id="stepBadge"></span>
+            <span class="step-num" id="stepNum"></span>
+          </div>
+          <h3 class="guide-title" id="guideTitle"></h3>
+          <div class="guide-body" id="guideBody"></div>
+          <div class="watchout" id="watchout" hidden>
+            <span class="watchout-label" data-i18n="guide.watch"></span>
+            <p id="watchoutText"></p>
+          </div>
+          <div class="changed" id="changed" hidden>
+            <span class="changed-label" data-i18n="guide.changed"></span>
+            <ul id="changedList"></ul>
+          </div>
+          <div class="guide-nav">
+            <button class="btn" id="backBtn">← <span data-i18n="ctl.back"></span></button>
+            <button class="btn btn-primary" id="nextBtn"></button>
+          </div>
+          <p class="keyhint"><kbd>←</kbd> <kbd>→</kbd> <span data-i18n="ctl.keystep"></span> · <kbd>R</kbd> <span data-i18n="ctl.replay"></span></p>
+        </div>
+        <div class="goals">
+          <span class="goals-title" id="goalsTitle"></span>
+          <ul id="goalsList"></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="sitefoot"><p id="footNote"></p></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/lessons-a.js"></script>
+  <script src="js/lessons-b.js"></script>
+  <script src="js/lessons-c.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
