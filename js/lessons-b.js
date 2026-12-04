@@ -36,7 +36,7 @@ SITE.lessons.push(
     { b: "how", tl: T("Connect in place", "있는 자리에서 연결"),
       title: T("Context connects to data and documents where they already live", "Context는 데이터와 문서를 지금 있는 자리에서 연결합니다"),
       body: [T("You do not move or copy data. AWS Context connects to sources such as the AWS Glue Data Catalog, Amazon S3, Redshift, Aurora, RDS, DynamoDB and SharePoint.", "데이터를 옮기거나 복사하지 않습니다. AWS Context는 AWS Glue Data Catalog, Amazon S3, Redshift, Aurora, RDS, DynamoDB, SharePoint 같은 소스에 그대로 연결합니다."),
-             T("Data and documents stay where they are. Context builds the map on top of them.", "데이터와 문서는 원래 자리에 그대로 두고, Context가 그 위에 지도를 만듭니다.")],
+             T("Agents inherit existing IAM permissions, so they see only the data the person they work for may access. Each result is traceable to its source.", "에이전트는 기존 IAM 권한을 그대로 물려받아, 함께 일하는 사람이 볼 수 있는 데이터만 봅니다. 결과마다 출처를 추적할 수 있습니다.")],
       kpis: [{ l: T("Data movement", "데이터 이동"), v: T("None", "없음"), tone: "good" }],
       changed: [["+", T("AWS Context connected to each source", "AWS Context가 각 소스에 연결")]],
       scene: {
@@ -77,8 +77,8 @@ SITE.lessons.push(
     { b: "impact", tl: T("Ask the map", "지도에 질의"),
       title: T("The agent queries the graph and pulls only what it needs", "에이전트는 그래프에 묻고 필요한 것만 가져옵니다"),
       body: [T("Instead of searching every source, the agent asks the graph, then reads only the data relevant to the user and the task.", "에이전트는 모든 소스를 뒤지는 대신 그래프에 먼저 묻고, 사용자와 작업에 관련된 데이터만 읽습니다."),
-             T("Fewer lookups means a faster, cheaper and more accurate answer.", "조회가 줄어드니 답이 더 빠르고, 저렴하고, 정확해집니다.")],
-      kpis: [{ l: T("Tokens used", "토큰 사용"), v: T("Lower", "감소"), tone: "good" }, { l: T("Business terms", "업무 용어"), v: T("Defined", "정의됨"), tone: "good" }],
+             T("The graph also learns: when an agent resolves an ambiguity or an expert corrects a mistake, the fix goes back into the graph for every agent. In BBVA's early loan-risk test, answer accuracy went from 54% to 89%, and up to 97% after corrections.", "그래프는 쓸수록 나아집니다. 한 에이전트가 모호한 점을 풀거나 전문가가 실수를 고치면 그 내용이 그래프에 반영되어 다른 에이전트도 처음부터 맞게 답합니다. BBVA의 대출 위험 평가 초기 테스트에서 답변 정확도는 54%에서 89%로, 수정 후 최대 97%까지 올랐습니다.")],
+      kpis: [{ l: T("BBVA accuracy (early test)", "BBVA 정확도 (초기 테스트)"), v: "54% → 89% → 97%", tone: "good" }, { l: T("Business terms", "업무 용어"), v: T("Defined", "정의됨"), tone: "good" }],
       changed: [["~", T("Many searches → one graph query", "여러 번 검색 → 그래프 질의 한 번")]],
       scene: {
         nodes: [

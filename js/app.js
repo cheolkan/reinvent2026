@@ -57,6 +57,15 @@
     stats.innerHTML = D.heroStats.map((s, i) =>
       '<div class="hstat" style="animation-delay:' + (0.05 * i) + 's"><b>' + esc(tx(s.b)) + "</b><span>" + esc(tx(s.s)) + "</span></div>").join("");
 
+    $("personas").innerHTML = (D.personas || []).map((p, pi) =>
+      '<div class="persona" style="animation-delay:' + (0.06 * pi) + 's">' +
+        '<div class="persona-head"><span class="persona-ico" aria-hidden="true">' + p.icon + "</span><b>" + esc(tx(p.name)) + "</b></div>" +
+        '<p class="persona-desc">' + esc(tx(p.desc)) + "</p>" +
+        '<div class="persona-list">' + p.lessons.map((id) => {
+          const l = lessonById(id);
+          return l ? '<a class="persona-item" href="#/' + state.lang + "/" + l.id + '/1"><span>' + l.icon + " " + esc(tx(l.name)) + "</span>" + statusChip(l.status) + "</a>" : "";
+        }).join("") + "</div></div>").join("");
+
     const themes = $("themes");
     themes.innerHTML = D.themes.map((th, ti) => {
       const cards = D.lessons.filter((l) => l.theme === th.id).map((l) =>

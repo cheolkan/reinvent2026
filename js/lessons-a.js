@@ -38,8 +38,8 @@ SITE.lessons.push(
     { b: "how", tl: T("Served on Trainium3", "Trainium3 서빙"),
       title: T("Ergo runs on AWS Trainium3 inside Bedrock", "Ergo는 Bedrock 안에서 AWS Trainium3로 서빙됩니다"),
       body: [T("Amazon built Ergo for software engineering and agent workflows, and serves it on its own Trainium3 chips in Amazon Bedrock.", "Amazon은 Ergo를 소프트웨어 개발과 에이전트 업무용으로 만들었고, Amazon Bedrock에서 자체 칩인 Trainium3로 서빙합니다."),
-             T("AWS designs Ergo to be the fastest and lowest-cost model for enterprise agents and software development, and publishes over 400 output tokens per second on Bedrock.", "AWS는 Ergo를 기업용 에이전트와 소프트웨어 개발에서 가장 빠르고 비용이 낮은 모델로 설계했다고 밝혔고, Bedrock에서 초당 400 토큰 이상의 출력 속도를 발표했습니다.")],
-      kpis: [{ l: T("Output speed on Bedrock", "Bedrock 출력 속도"), v: T("400+ tokens/s", "초당 400+ 토큰"), tone: "good" }, { l: T("Hardware", "하드웨어"), v: "AWS Trainium3", tone: "good" }],
+             T("On Bedrock it generates over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens. A Turbo mode reaching 2,200 tokens per second is in limited preview, with pricing to come.", "Bedrock에서 초당 400 토큰 이상을 출력하며, 가격은 입력 100만 토큰당 $1, 출력 100만 토큰당 $3입니다. 초당 2,200 토큰까지 내는 Turbo 모드는 제한된 Preview이며 가격은 추후 발표됩니다.")],
+      kpis: [{ l: T("Output speed on Bedrock", "Bedrock 출력 속도"), v: T("400+ tokens/s", "초당 400+ 토큰"), tone: "good" }, { l: T("Price per 1M tokens", "100만 토큰당 가격"), v: T("$1 in · $3 out", "입력 $1 · 출력 $3"), tone: "good" }],
       changed: [["+", T("Amazon Ergo replaces the slow model in the loop", "느린 모델 자리에 Amazon Ergo")], ["+", T("Trainium3 serving in Bedrock", "Bedrock의 Trainium3 서빙")]],
       scene: {
         zones: [{ x: 560, y: 60, w: 400, h: 400, label: T("Amazon Bedrock", "Amazon Bedrock") }],
@@ -77,7 +77,7 @@ SITE.lessons.push(
     { b: "impact", tl: T("Where it fits", "적합한 업무"),
       title: T("Built for the work agents repeat most", "에이전트가 가장 많이 반복하는 일에 맞춰져 있습니다"),
       body: [T("AWS positions Ergo for building new features, debugging, modernizing code, and automating multi-step business tasks.", "AWS는 Ergo의 용도로 새 기능 개발, 디버깅, 코드 현대화, 여러 단계 업무 자동화를 제시합니다."),
-             T("These jobs have many steps and many model calls, so a lower cost per call adds up across the whole task.", "모두 단계와 모델 호출이 많은 일이라, 호출당 비용이 내려가면 작업 전체에서 차이가 커집니다.")],
+             T("On AWS's internal holdback evaluations built from real Amazon business problems, Ergo ranked first among the open-weights models tested and finished tasks faster and at lower cost than the larger models it was compared with.", "AWS가 실제 Amazon 업무 문제로 만든 내부 평가에서 Ergo는 시험한 오픈웨이트 모델 중 1위였고, 비교한 대형 모델보다 작업을 더 빠르고 싸게 끝냈다고 AWS는 밝혔습니다.")],
       kpis: [{ l: T("Best for", "적합"), v: T("High-volume agent loops", "호출이 많은 에이전트 작업"), tone: "good" }],
       scene: {
         nodes: [
@@ -147,7 +147,7 @@ SITE.lessons.push(
     { b: "how", tl: T("Dollar limits", "달러 한도"),
       title: T("Bedrock Gateway puts a dollar limit on each user, group or IAM role", "Bedrock Gateway로 사용자·그룹·IAM 역할마다 달러 한도를 겁니다"),
       body: [T("All model requests go through one gateway. You set a spending limit in dollars for each user, group or IAM role.", "모든 모델 요청이 하나의 게이트웨이를 거칩니다. 사용자, 그룹, IAM 역할마다 달러 단위 지출 한도를 정합니다."),
-             T("The gateway covers Bedrock models and supported external model providers, so one policy applies across both.", "Bedrock 모델과 지원되는 외부 모델 제공사를 함께 관리하므로 정책 하나로 양쪽을 모두 다룹니다.")],
+             T("Teams connect AWS IAM or an existing identity provider such as Okta or Microsoft Entra ID. Cost controls show spending by model, provider, token type and identity, and it covers Bedrock models and supported external providers.", "AWS IAM이나 Okta, Microsoft Entra ID 같은 기존 ID 공급자를 연결합니다. 모델·제공사·토큰 유형·신원별 지출을 볼 수 있고, Bedrock 모델과 지원되는 외부 모델 제공사를 함께 관리합니다.")],
       kpis: [{ l: T("Control point", "통제 지점"), v: T("One gateway", "게이트웨이 하나"), tone: "good" }, { l: T("Limit unit", "한도 단위"), v: T("US dollars", "달러"), tone: "good" }],
       changed: [["+", T("Bedrock Gateway in front of every model", "모든 모델 앞에 Bedrock Gateway")], ["+", T("Budget per user / group / IAM role", "사용자·그룹·IAM 역할별 예산")]],
       scene: {
@@ -192,8 +192,8 @@ SITE.lessons.push(
       } },
     { b: "how", tl: T("Smart routing", "Smart routing"),
       title: T("Smart routing sends easy requests to smaller models", "Smart routing은 쉬운 요청을 작은 모델로 보냅니다"),
-      body: [T("Within one model family, smart routing looks at each request. Harder tasks go to the larger frontier model. Simpler ones go to a more cost-efficient model in the same family.", "Smart routing은 같은 모델 패밀리 안에서 요청을 하나씩 봅니다. 어려운 작업은 큰 프런티어 모델로, 쉬운 작업은 같은 패밀리의 저렴한 모델로 보냅니다."),
-             T("You stop paying top-tier prices for questions that do not need it.", "가장 비싼 모델이 필요 없는 질문에 최고가를 내지 않게 됩니다.")],
+      body: [T("Within a supported Anthropic or OpenAI model family, smart routing looks at each request. Harder tasks go to the larger frontier model. Simpler ones go to a more cost-efficient model in the same family.", "Smart routing은 지원되는 Anthropic 또는 OpenAI 모델 패밀리 안에서 요청을 하나씩 봅니다. 어려운 작업은 큰 프런티어 모델로, 쉬운 작업은 같은 패밀리의 저렴한 모델로 보냅니다."),
+             T("You can first run the router in shadow mode against production traffic to see how it would route real requests, before switching your application over.", "애플리케이션을 바꾸기 전에 섀도 모드로 운영 트래픽에 라우터를 돌려, 실제 요청을 어떻게 배분할지 먼저 확인할 수 있습니다.")],
       kpis: [{ l: T("Routing scope", "배분 범위"), v: T("Within one family", "같은 모델 패밀리 내"), tone: "good" }],
       changed: [["+", T("Per-request model choice", "요청마다 모델 선택")]],
       scene: {
@@ -282,7 +282,7 @@ SITE.lessons.push(
     { b: "how", tl: T("Proof, not guess", "증명으로 판단"),
       title: T("Greenlight turns them into deterministic rules it can prove", "Greenlight는 이를 증명 가능한 결정적 규칙으로 바꿉니다"),
       body: [T("Using automated reasoning, a branch of computer science that uses mathematical logic, Greenlight converts the approved rules into deterministic rules.", "Greenlight는 수학적 논리를 쓰는 컴퓨터 과학 분야인 자동 추론으로, 승인된 규칙을 결정적(deterministic) 규칙으로 바꿉니다."),
-             T("Deterministic means the same input always gets the same decision. The agent follows these rules every time, which keeps its actions within the bounds you set. The diagram shows the idea with the sample refund rule.", "결정적이란 같은 입력에는 항상 같은 판단이 나온다는 뜻입니다. 에이전트는 이 규칙을 매번 똑같이 따르므로, 정해 둔 범위 안에서만 움직입니다. 다이어그램은 앞의 환불 예시로 개념을 보여줍니다.")],
+             T("It also finds gaps and conflicts in the rules, including combinations of access that could let an agent take an unintended action. Once you approve the rules, Greenlight enforces them outside the agent and checks each action against them, even when the agent itself makes a wrong decision.", "규칙 사이의 빈틈과 충돌도 찾아냅니다. 여러 권한이 겹쳐 에이전트가 의도하지 않은 행동을 할 수 있는 경우도 포함됩니다. 규칙을 승인하면 Greenlight가 에이전트 바깥에서 규칙을 적용하고, 에이전트가 잘못 판단하더라도 행동마다 규칙에 비춰 확인합니다.")],
       kpis: [{ l: T("Decision", "판단 방식"), v: T("Deterministic", "결정적"), tone: "good" }, { l: T("Same input", "같은 입력"), v: T("Same result, every time", "매번 같은 결과"), tone: "good" }],
       changed: [["~", T("Rule → verifiable logic", "규칙 → 검증 가능한 논리")], ["+", T("Every action checked", "모든 행동을 확인")]],
       scene: {
@@ -297,7 +297,7 @@ SITE.lessons.push(
           { from: "gl", to: "ok", type: "success", flow: true, label: T("allowed", "허용") },
           { from: "gl", to: "no", type: "blocked" },
         ],
-        legend: [{ c: "success", t: T("proven within the rules", "규칙 안임이 증명됨") }, { c: "blocked", t: T("outside the rules (example)", "규칙 밖 (예시)") }],
+        legend: [{ c: "success", t: T("proven within the rules", "규칙 안임이 증명됨") }, { c: "blocked", t: T("outside the rules: not allowed", "규칙 밖: 허용 안 됨") }],
       } },
     { b: "impact", tl: T("Fewer approvals", "승인 감소"),
       title: T("People review the rules once, not every action", "사람은 행동마다가 아니라 규칙을 한 번 검토합니다"),
